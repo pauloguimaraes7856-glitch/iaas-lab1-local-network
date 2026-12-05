@@ -1,4 +1,4 @@
-# db — backend server. Install as /etc/netplan/50-lab.yaml (chmod 600)
+# db - backend server. Install as /etc/netplan/50-lab.yaml (chmod 600)
 # enp0s3 = internal network lab-back | enp0s8 = TEMPORARY host-only (removed in part d)
 network:
   version: 2
@@ -14,5 +14,8 @@ network:
       dhcp4: true
       optional: true
       dhcp4-overrides:
+        use-routes: false
+        use-dns: false
+      dhcp6-overrides:
         use-routes: false
         use-dns: false
