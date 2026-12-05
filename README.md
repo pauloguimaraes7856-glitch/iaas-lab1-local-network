@@ -70,3 +70,17 @@ Commit scripts, netplan files, `nftables.conf`, UFW scripts, `ssh_config`, READM
 | DNAT test fails while the temporary NIC exists | Expected: web answers through its host-only NIC (asymmetric routing). Remove the NIC (part d) |
 | Locked out of SSH | Use the VirtualBox console; check `ufw status` and `~/.ssh/authorized_keys` |
 | `verify.sh`: WARN "not by a timeout" | The flow is blocked but another way (refused, no route): explain it in the report |
+
+
+## Problems we hit
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Scripts failed on Linux with `$'\r': command not found` | Windows line endings (CRLF) in the .sh files | `.gitattributes` forces LF line endings |
+| netplan refused web.yaml / db.yaml | DHCPv6 on the temporary NIC added extra config | Added `dhcp6-overrides` to the temporary NIC |
+| setup_web.sh / setup_db.sh said "not configured" while the IP was there | `grep -q` exits early, the pipe fails with `pipefail` | Replaced `grep -q` by `grep -c` |
+| A VM had two IP addresses | The installer file `00-installer-config.yaml` still gave a DHCP address | Removed / disabled this file, only `50-lab.yaml` is used |
+
+## Break & fix
+
+_Notes added after the session._
