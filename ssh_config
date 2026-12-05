@@ -1,0 +1,17 @@
+# Lab 1 - append to ~/.ssh/config on the laptop. User is 'ubunto' on our VMs.
+Host lab-gw
+    HostName 192.168.56.10
+    User ubunto
+    IdentityFile ~/.ssh/id_ed25519
+
+Host lab-web
+    HostName 10.10.1.10
+    User ubunto
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump lab-gw
+
+Host lab-db
+    HostName 10.10.2.10
+    User ubunto
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump lab-gw
