@@ -8,7 +8,7 @@ set -euo pipefail
 say() { printf '\n==> %s\n' "$*"; }
 
 say "Checking the address and the route to gw"
-ip -4 addr show | grep -q '10\.10\.1\.10/24' || { echo "ERROR: 10.10.1.10 is not configured. Apply netplan first." >&2; exit 1; }
+ip -4 addr show | grep -c '10\.10\.1\.10/24' || { echo "ERROR: 10.10.1.10 is not configured. Apply netplan first." >&2; exit 1; }
 ping -c 1 -W 3 10.10.1.1 >/dev/null || { echo "ERROR: gw (10.10.1.1) does not answer." >&2; exit 1; }
 
 say "Installing Nginx and the PostgreSQL client"
